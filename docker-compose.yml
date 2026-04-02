@@ -1,0 +1,16 @@
+services:
+  netwatch:
+    build: .
+    container_name: netwatch
+    restart: unless-stopped
+    network_mode: host
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    volumes:
+      - ./data:/app/data
+      - ./config.yaml:/etc/netwatch/config.yaml:ro
+    environment:
+      - NETWATCH_DB_PATH=/app/data/netwatch.db
+    # Pour le mode démo (données simulées), décommenter :
+    # command: ["node", "packages/server/dist/index.js", "--demo"]

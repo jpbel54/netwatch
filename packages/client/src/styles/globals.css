@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(107, 128, 144, 0.3) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(107, 128, 144, 0.3);
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(107, 128, 144, 0.5);
+  }
+
+  ::selection {
+    background: rgba(0, 229, 160, 0.2);
+    color: #e0e8f0;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-nw-border bg-nw-surface backdrop-blur-sm;
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 hover:-translate-y-0.5;
+  }
+
+  .card-hover:hover {
+    box-shadow: 0 4px 20px rgba(0, 229, 160, 0.08);
+  }
+
+  .stat-card {
+    @apply card relative overflow-hidden p-5;
+  }
+
+  .stat-card::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-0.5;
+    background: linear-gradient(
+      90deg,
+      var(--accent-color, #00e5a0),
+      transparent
+    );
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #00e5a0, #3b82f6);
+  }
+
+  .status-dot {
+    @apply inline-block h-2 w-2 rounded-full;
+  }
+
+  .status-dot-online {
+    @apply bg-nw-accent;
+    animation: glow-pulse 2s ease-in-out infinite;
+    color: #00e5a0;
+  }
+
+  .status-dot-offline {
+    @apply bg-nw-danger opacity-60;
+  }
+
+  .mono {
+    @apply font-mono text-nw-text-muted;
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 4px 1px currentColor;
+  }
+  50% {
+    box-shadow: 0 0 12px 4px currentColor;
+  }
+}

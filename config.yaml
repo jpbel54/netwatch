@@ -1,0 +1,43 @@
+# NetWatch — Configuration
+# Adaptez ces valeurs à votre réseau
+
+network:
+  subnet: "192.168.1.0/24"      # Votre sous-réseau local
+  gateway: "192.168.1.1"         # IP de votre routeur
+  scan_interval: 300             # Scan toutes les 5 minutes
+
+ping:
+  targets:
+    - "192.168.1.1"              # Gateway
+    - "8.8.8.8"                  # Google DNS
+    - "1.1.1.1"                  # Cloudflare DNS
+  interval: 1                    # Ping chaque seconde
+
+dns:
+  provider: "none"               # "pihole", "adguard" ou "none"
+  url: ""                        # Ex: "http://192.168.1.2:80"
+  api_key: ""                    # Clé API Pi-hole ou credentials AdGuard (base64)
+
+speedtest:
+  interval: 14400                # Test toutes les 4 heures
+  expected_down: 500             # Débit descendant annoncé par votre FAI (Mbps)
+  expected_up: 100               # Débit montant annoncé (Mbps)
+
+alerts:
+  bandwidth_threshold: 80        # Alerte si bande passante > 80% du lien
+  latency_threshold: 50          # Alerte si latence > 50ms
+  speed_threshold: 70            # Alerte si débit < 70% du FAI
+
+notifications:
+  browser: true
+  telegram:
+    enabled: false
+    bot_token: ""
+    chat_id: ""
+  webhook:
+    enabled: false
+    url: ""
+
+server:
+  port: 3000
+  host: "0.0.0.0"
